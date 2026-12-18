@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>ติดต่อสอบถาม | วรวุฒิ พวงมาลัย</title>
+    <!-- ตั้งค่าธีมก่อนโหลด CSS เพื่อป้องกันหน้าเว็บกะพริบสีผิด (FOUC) -->
+    <script>
+        (function () {
+            var theme = 'light';
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    theme = saved;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            } catch (e) {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+            var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+            if (metaThemeColor) {
+                metaThemeColor.setAttribute('content', theme === 'dark' ? '#0f172a' : '#ffffff');
+            }
+        })();
+    </script>
+    <!-- นำเข้าฟอนต์ Anuphan, IBM Plex Sans Thai และ Space Grotesk จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <!-- เชื่อมต่อไฟล์ CSS หลัก -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ส่วนหัวและแถบนำทาง (Header & Navbar) -->
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="brand-logo">Worawut</a>
+            <nav class="nav-menu" aria-label="เมนูหลัก">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">ประวัติส่วนตัว</a></li>
+                    <li><a href="contact.html" class="nav-link active">ติดต่อ</a></li>
+                </ul>
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="สลับเป็นโหมดมืด" title="สลับเป็นโหมดมืด">
+                    <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- เนื้อหาหลักของหน้าติดต่อ (Main Content) -->
+    <main class="contact-main">
+        <section class="section">
+            <div class="container contact-wrapper">
+                <!-- ปุ่ม/ลิงก์ย้อนกลับไปหน้าหลัก -->
+                <div class="back-link-wrapper">
+                    <a href="index.html" class="back-link">&larr; ย้อนกลับไปหน้าประวัติส่วนตัว</a>
+                </div>
+
+                <!-- กล่องฟอร์มติดต่อ -->
+                <div class="contact-card">
+                    <div class="contact-header">
+                        <h1 class="contact-title">ติดต่อสอบถาม</h1>
+                        <p class="contact-subtitle">
+                            กรุณากรอกข้อมูลให้ครบถ้วนทุกช่อง แล้วกดส่งข้อความ
+                        </p>
+                    </div>
+
+                    <!-- ใช้ novalidate เพื่อให้ JavaScript ควบคุมการตรวจสอบข้อมูลทั้งหมด -->
+                    <form id="contact-form" class="contact-form" novalidate>
+                        <!-- ช่อง 1: ชื่อ-นามสกุล -->
+                        <div class="form-group">
+                            <label for="full-name" class="form-label">
+                                ชื่อ-นามสกุล <span class="required-mark">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="full-name"
+                                name="fullName"
+                                class="form-control"
+                                placeholder="เช่น สมชาย ใจดี"
+                            >
+                            <span id="full-name-error" class="error-message" aria-live="polite"></span>
+                        </div>
+
+                        <!-- ช่อง 2: อีเมล (ใช้ type="text" ตามข้อกำหนดและตรวจสอบด้วย JS) -->
+                        <div class="form-group">
+                            <label for="email" class="form-label">
+                                อีเมล <span class="required-mark">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="email"
+                                name="email"
+                                class="form-control"
+                                placeholder="เช่น somchai@example.com"
+                            >
+                            <span id="email-error" class="error-message" aria-live="polite"></span>
+                        </div>
+
+                        <!-- ช่อง 3: เบอร์โทรศัพท์ -->
+                        <div class="form-group">
+                            <label for="phone" class="form-label">
+                                เบอร์โทรศัพท์ <span class="required-mark">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="phone"
+                                name="phone"
+                                class="form-control"
+                                placeholder="ตัวเลข 9-10 หลัก เช่น 0812345678"
+                            >
+                            <span id="phone-error" class="error-message" aria-live="polite"></span>
+                        </div>
+
+                        <!-- ช่อง 4: หัวข้อ -->
+                        <div class="form-group">
+                            <label for="subject" class="form-label">
+                                หัวข้อ <span class="required-mark">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                class="form-control"
+                                placeholder="ระบุหัวข้อที่ต้องการติดต่อ"
+                            >
+                            <span id="subject-error" class="error-message" aria-live="polite"></span>
+                        </div>
+
+                        <!-- ช่อง 5: ข้อความ -->
+                        <div class="form-group">
+                            <label for="message" class="form-label">
+                                ข้อความ <span class="required-mark">*</span>
+                            </label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="5"
+                                class="form-control form-textarea"
+                                placeholder="พิมพ์รายละเอียดข้อความของคุณที่นี่..."
+                            ></textarea>
+                            <span id="message-error" class="error-message" aria-live="polite"></span>
+                        </div>
+
+                        <!-- ปุ่มส่งข้อความ -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-submit">ส่งข้อความ</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ส่วนท้ายเว็บไซต์ (Footer) -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2569 วรวุฒิ พวงมาลัย. สงวนลิขสิทธิ์.</p>
+            <p class="footer-note">สร้างด้วย HTML5, CSS3 และ Vanilla JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- เชื่อมต่อไฟล์ JavaScript สำหรับตรวจสอบความถูกต้องของฟอร์ม -->
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1084 @@
+/* =========================================
+   ตัวแปรสีและค่าพื้นฐาน (CSS Variables - โหมดสว่าง)
+   ========================================= */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-alt: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #334155;
+    --text-muted: #64748b;
+    --heading: #0f172a;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --primary-contrast: #ffffff;
+    --primary-focus-ring: rgba(37, 99, 235, 0.15);
+    --primary-shadow: rgba(37, 99, 235, 0.25);
+    --track: #e2e8f0;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --shadow: var(--shadow-md);
+    --hero-gradient: linear-gradient(180deg, var(--primary-soft) 0%, var(--bg) 100%);
+    --header-bg: rgba(255, 255, 255, 0.95);
+    --footer-bg: #0f172a;
+    --footer-text: #cbd5e1;
+    --footer-muted: #94a3b8;
+    --cta-bg: var(--primary);
+    --cta-text: var(--primary-contrast);
+    --cta-btn-bg: #ffffff;
+    --cta-btn-text: var(--primary);
+    --cta-btn-hover: var(--primary-soft);
+    --profile-ring: #ffffff;
+    --avatar-bg: #dbeafe;
+    --tag-bg: var(--bg-alt);
+    --theme-toggle-bg: var(--bg-alt);
+    --theme-toggle-hover: var(--primary-soft);
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-ring: rgba(220, 38, 38, 0.15);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --transition-base: all 0.25s ease;
+    --transition-theme: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    --font-heading: 'Anuphan', 'Noto Sans Thai', sans-serif;
+    --font-body: 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif;
+    --font-logo: 'Space Grotesk', 'Anuphan', sans-serif;
+}
+
+/* =========================================
+   ตัวแปรสีโหมดมืด (Dark Mode)
+   ผ่านเกณฑ์ความเปรียบต่าง WCAG AA (>= 4.5:1)
+   ========================================= */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f172a;
+    --bg-alt: #131c31;
+    --surface: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --heading: #f1f5f9;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-soft: rgba(96, 165, 250, 0.15);
+    --primary-border: rgba(96, 165, 250, 0.35);
+    --primary-contrast: #0f172a;
+    --primary-focus-ring: rgba(96, 165, 250, 0.25);
+    --primary-shadow: rgba(96, 165, 250, 0.25);
+    --track: #334155;
+    --shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.35);
+    --shadow-md: 0 8px 24px rgba(2, 6, 23, 0.45);
+    --shadow: var(--shadow-md);
+    --hero-gradient: linear-gradient(180deg, rgba(96, 165, 250, 0.12) 0%, var(--bg) 100%);
+    --header-bg: rgba(15, 23, 42, 0.92);
+    --footer-bg: #020617;
+    --footer-text: #cbd5e1;
+    --footer-muted: #94a3b8;
+    --cta-bg: #172554;
+    --cta-text: #f1f5f9;
+    --cta-btn-bg: var(--primary);
+    --cta-btn-text: var(--primary-contrast);
+    --cta-btn-hover: var(--primary-dark);
+    --profile-ring: #1e293b;
+    --avatar-bg: rgba(96, 165, 250, 0.15);
+    --tag-bg: #0f172a;
+    --theme-toggle-bg: #1e293b;
+    --theme-toggle-hover: rgba(96, 165, 250, 0.18);
+    --danger: #f87171;
+    --danger-bg: rgba(248, 113, 113, 0.12);
+    --danger-ring: rgba(248, 113, 113, 0.25);
+}
+
+/* รีเซ็ตค่าเริ่มต้นของเบราว์เซอร์ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background-color: var(--bg);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition-theme);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    line-height: 1.3;
+    transition: color 0.3s ease;
+}
+
+input,
+textarea,
+button {
+    font-family: inherit;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-base);
+}
+
+ul {
+    list-style: none;
+}
+
+img,
+svg {
+    max-width: 100%;
+    display: block;
+}
+
+/* คอนเทนเนอร์จัดกึ่งกลางหน้าจอ */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* =========================================
+   Header & Navbar
+   ========================================= */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--header-bg);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition-theme);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    gap: 12px;
+}
+
+.brand-logo {
+    font-family: var(--font-logo);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--heading);
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-link {
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+    background-color: var(--primary-soft);
+}
+
+.nav-link.active {
+    color: var(--primary);
+    background-color: var(--primary-soft);
+}
+
+/* ปุ่มสลับโหมดมืด/สว่างใน Navbar */
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background-color: var(--theme-toggle-bg);
+    color: var(--heading);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: var(--transition-base), var(--transition-theme);
+}
+
+.theme-toggle:hover {
+    background-color: var(--theme-toggle-hover);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.theme-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* =========================================
+   ปุ่ม (Buttons) พร้อม Hover Effect
+   ========================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition-base);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px var(--primary-shadow);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-soft);
+    transform: translateY(-2px);
+}
+
+.btn-light {
+    background-color: var(--cta-btn-bg);
+    color: var(--cta-btn-text);
+}
+
+.btn-light:hover {
+    background-color: var(--cta-btn-hover);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   ส่วนหัวข้อของแต่ละ Section
+   ========================================= */
+.section {
+    padding: 72px 0;
+    transition: var(--transition-theme);
+}
+
+section[id] {
+    scroll-margin-top: 72px;
+}
+
+.section-alt {
+    background-color: var(--bg-alt);
+}
+
+.section-title {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--heading);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+/* =========================================
+   1. ส่วนแนะนำตัว (Hero Section)
+   ========================================= */
+.hero-section {
+    padding: 72px 0;
+    background: var(--hero-gradient);
+    transition: var(--transition-theme);
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+}
+
+.hero-image-wrapper {
+    flex-shrink: 0;
+}
+
+.profile-image {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid var(--profile-ring);
+    box-shadow: var(--shadow);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar-bg {
+    fill: var(--avatar-bg);
+    transition: fill 0.3s ease;
+}
+
+.avatar-fg {
+    fill: var(--primary);
+    transition: fill 0.3s ease;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    color: var(--heading);
+    line-height: 1.3;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.hero-role {
+    font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.hero-bio {
+    color: var(--text);
+    max-width: 600px;
+    margin-bottom: 24px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* =========================================
+   2. ข้อมูลส่วนตัว (Personal Info Grid)
+   ========================================= */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.info-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    min-width: 0;
+    transition: var(--transition-base), var(--transition-theme);
+}
+
+.info-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-border);
+}
+
+.info-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.info-value {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--heading);
+    overflow-wrap: anywhere;
+}
+
+.info-link {
+    color: var(--primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: var(--transition-base);
+}
+
+.info-link:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* =========================================
+   3. ประวัติการศึกษา (Education Timeline)
+   ========================================= */
+.timeline {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-left: 28px;
+    border-left: 3px solid var(--primary-border);
+    transition: border-color 0.3s ease;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -37px;
+    top: 22px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 3px var(--primary-border);
+    transition: var(--transition-theme);
+}
+
+.timeline-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+    transition: var(--transition-theme);
+}
+
+.timeline-year {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+    background-color: var(--primary-soft);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    transition: var(--transition-theme);
+}
+
+.timeline-heading {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--heading);
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.timeline-place {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.timeline-place-en {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   4. ทักษะ (Skills: Progress Bar & Tags)
+   ========================================= */
+.skills-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+    width: 100%;
+}
+
+.skills-bars-card,
+.skills-tags-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    height: 100%;
+    min-width: 0;
+    transition: var(--transition-theme);
+}
+
+.card-heading {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--heading);
+    margin-bottom: 20px;
+}
+
+.skill-item {
+    margin-bottom: 18px;
+}
+
+.skill-item:last-child {
+    margin-bottom: 0;
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--heading);
+}
+
+.skill-header span:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.skill-header span:last-child {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background-color: var(--track);
+    border-radius: 999px;
+    overflow: hidden;
+    transition: var(--transition-theme);
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: 999px;
+    transition: width 1s ease-out, background-color 0.3s ease;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.skill-tag {
+    padding: 8px 14px;
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    transition: var(--transition-base), var(--transition-theme);
+}
+
+.skill-tag:hover {
+    background-color: var(--primary);
+    color: var(--primary-contrast);
+}
+
+/* =========================================
+   5. ประสบการณ์และผลงาน (Projects Grid)
+   ========================================= */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.project-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    transition: var(--transition-base), var(--transition-theme);
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary-border);
+}
+
+.project-tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.project-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--heading);
+    margin-bottom: 10px;
+}
+
+.project-desc {
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.project-tech span {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    background-color: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    transition: var(--transition-theme);
+}
+
+/* =========================================
+   6. งานอดิเรกและความสนใจ (Hobbies Grid)
+   ========================================= */
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.hobby-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    transition: var(--transition-base), var(--transition-theme);
+}
+
+.hobby-card:hover {
+    transform: translateY(-3px);
+}
+
+.hobby-icon {
+    font-size: 2rem;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.hobby-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--heading);
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.hobby-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   7. Call To Action Section
+   ========================================= */
+.cta-section {
+    padding: 64px 0;
+    background-color: var(--cta-bg);
+    color: var(--cta-text);
+    text-align: center;
+    transition: var(--transition-theme);
+}
+
+.cta-box h2 {
+    font-size: 1.75rem;
+    margin-bottom: 8px;
+}
+
+.cta-box p {
+    opacity: 0.92;
+    margin-bottom: 24px;
+}
+
+/* =========================================
+   หน้าฟอร์มติดต่อ (contact.html)
+   ========================================= */
+.contact-main {
+    background-color: var(--bg-alt);
+    transition: var(--transition-theme);
+}
+
+/* ใช้ความกว้างเดียวกับ .container (1100px) เพื่อให้ทุก section สม่ำเสมอ */
+.contact-wrapper {
+    width: 100%;
+}
+
+.back-link-wrapper {
+    margin-bottom: 20px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 500;
+    color: var(--primary);
+    padding: 6px 0;
+}
+
+.back-link:hover {
+    color: var(--primary-dark);
+    transform: translateX(-3px);
+}
+
+.contact-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow);
+    transition: var(--transition-theme);
+}
+
+.contact-header {
+    margin-bottom: 28px;
+}
+
+.contact-title {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 6px;
+}
+
+.contact-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-weight: 500;
+    color: var(--heading);
+    margin-bottom: 8px;
+}
+
+.required-mark {
+    color: var(--danger);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--heading);
+    background-color: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: var(--transition-base), var(--transition-theme);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-focus-ring);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+/* สถานะเมื่อข้อมูลไม่ถูกต้อง (กรอบสีแดงและข้อความสีแดง) */
+.form-control.input-error {
+    border-color: var(--danger);
+    background-color: var(--danger-bg);
+}
+
+.form-control.input-error:focus {
+    box-shadow: 0 0 0 3px var(--danger-ring);
+}
+
+.error-message {
+    display: block;
+    min-height: 20px;
+    margin-top: 6px;
+    font-size: 0.875rem;
+    color: var(--danger);
+}
+
+.form-actions {
+    margin-top: 24px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 1.05rem;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.site-footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    padding: 28px 0;
+    font-size: 0.9rem;
+    transition: var(--transition-theme);
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.footer-note {
+    color: var(--footer-muted);
+}
+
+/* =========================================
+   Responsive Design (แท็บเล็ตและมือถือ)
+   ========================================= */
+@media (max-width: 960px) {
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skills-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hobbies-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .skills-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 28px;
+    }
+
+    .hero-bio {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-title {
+        font-size: clamp(1.65rem, 6vw, 2rem);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        padding: 24px 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .section {
+        padding: 52px 0;
+    }
+
+    .timeline {
+        padding-left: 22px;
+    }
+
+    .timeline-dot {
+        left: -31px;
+    }
+
+    .timeline-card {
+        padding: 18px 16px;
+    }
+
+    .timeline-heading {
+        font-size: 1.05rem;
+    }
+
+    .hobbies-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-image {
+        width: 170px;
+        height: 170px;
+    }
+
+    .brand-logo {
+        font-size: 1.2rem;
+    }
+
+    .nav-menu {
+        gap: 8px;
+    }
+
+    .nav-list {
+        gap: 4px;
+    }
+
+    .nav-link {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+/* =========================================
+   ปิด Transition เมื่อผู้ใช้เปิด Reduced Motion
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    body,
+    h1,
+    h2,
+    h3,
+    .site-header,
+    .theme-toggle,
+    .section,
+    .hero-section,
+    .profile-image,
+    .avatar-bg,
+    .avatar-fg,
+    .info-card,
+    .timeline,
+    .timeline-dot,
+    .timeline-card,
+    .timeline-year,
+    .skills-bars-card,
+    .skills-tags-card,
+    .progress-track,
+    .progress-fill,
+    .skill-tag,
+    .project-card,
+    .project-tech span,
+    .hobby-card,
+    .cta-section,
+    .contact-main,
+    .contact-card,
+    .form-control,
+    .site-footer {
+        transition: none;
+    }
+}
