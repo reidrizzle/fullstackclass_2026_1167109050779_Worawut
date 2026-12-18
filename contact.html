@@ -3,31 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
     <title>ติดต่อสอบถาม | วรวุฒิ พวงมาลัย</title>
-    <!-- ตั้งค่าธีมก่อนโหลด CSS เพื่อป้องกันหน้าเว็บกะพริบสีผิด (FOUC) -->
-    <script>
-        (function () {
-            var theme = 'light';
-            try {
-                var saved = localStorage.getItem('theme');
-                if (saved === 'light' || saved === 'dark') {
-                    theme = saved;
-                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    theme = 'dark';
-                }
-            } catch (e) {
-                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    theme = 'dark';
-                }
-            }
-            document.documentElement.setAttribute('data-theme', theme);
-            var metaThemeColor = document.querySelector('meta[name="theme-color"]');
-            if (metaThemeColor) {
-                metaThemeColor.setAttribute('content', theme === 'dark' ? '#0f172a' : '#ffffff');
-            }
-        })();
-    </script>
     <!-- นำเข้าฟอนต์ Anuphan, IBM Plex Sans Thai และ Space Grotesk จาก Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,11 +21,6 @@
                     <li><a href="index.html" class="nav-link">ประวัติส่วนตัว</a></li>
                     <li><a href="contact.html" class="nav-link active">ติดต่อ</a></li>
                 </ul>
-                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="สลับเป็นโหมดมืด" title="สลับเป็นโหมดมืด">
-                    <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </button>
             </nav>
         </div>
     </header>

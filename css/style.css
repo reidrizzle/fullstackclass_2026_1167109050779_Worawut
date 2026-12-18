@@ -1,97 +1,28 @@
 /* =========================================
-   ตัวแปรสีและค่าพื้นฐาน (CSS Variables - โหมดสว่าง)
+   ตัวแปรสีและค่าพื้นฐาน (CSS Variables)
+   ใช้โทนสีหลัก 2 สี: น้ำเงิน (Primary) และเทาเข้ม (Slate)
    ========================================= */
 :root {
-    color-scheme: light;
-    --bg: #ffffff;
-    --bg-alt: #f8fafc;
-    --surface: #ffffff;
-    --border: #e2e8f0;
-    --text: #334155;
-    --text-muted: #64748b;
-    --heading: #0f172a;
-    --primary: #2563eb;
-    --primary-dark: #1d4ed8;
-    --primary-soft: #eff6ff;
-    --primary-border: #bfdbfe;
-    --primary-contrast: #ffffff;
-    --primary-focus-ring: rgba(37, 99, 235, 0.15);
-    --primary-shadow: rgba(37, 99, 235, 0.25);
-    --track: #e2e8f0;
-    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-    --shadow: var(--shadow-md);
-    --hero-gradient: linear-gradient(180deg, var(--primary-soft) 0%, var(--bg) 100%);
-    --header-bg: rgba(255, 255, 255, 0.95);
-    --footer-bg: #0f172a;
-    --footer-text: #cbd5e1;
-    --footer-muted: #94a3b8;
-    --cta-bg: var(--primary);
-    --cta-text: var(--primary-contrast);
-    --cta-btn-bg: #ffffff;
-    --cta-btn-text: var(--primary);
-    --cta-btn-hover: var(--primary-soft);
-    --profile-ring: #ffffff;
-    --avatar-bg: #dbeafe;
-    --tag-bg: var(--bg-alt);
-    --theme-toggle-bg: var(--bg-alt);
-    --theme-toggle-hover: var(--primary-soft);
-    --danger: #dc2626;
-    --danger-bg: #fef2f2;
-    --danger-ring: rgba(220, 38, 38, 0.15);
-
+    --color-primary: #2563eb;
+    --color-primary-dark: #1d4ed8;
+    --color-primary-soft: #eff6ff;
+    --color-secondary: #0f172a;
+    --color-text: #334155;
+    --color-text-muted: #64748b;
+    --color-bg: #ffffff;
+    --color-bg-alt: #f8fafc;
+    --color-border: #e2e8f0;
+    --color-error: #dc2626;
+    --color-error-bg: #fef2f2;
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
     --transition-base: all 0.25s ease;
-    --transition-theme: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
     --font-heading: 'Anuphan', 'Noto Sans Thai', sans-serif;
     --font-body: 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif;
     --font-logo: 'Space Grotesk', 'Anuphan', sans-serif;
-}
-
-/* =========================================
-   ตัวแปรสีโหมดมืด (Dark Mode)
-   ผ่านเกณฑ์ความเปรียบต่าง WCAG AA (>= 4.5:1)
-   ========================================= */
-:root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #0f172a;
-    --bg-alt: #131c31;
-    --surface: #1e293b;
-    --border: #334155;
-    --text: #e2e8f0;
-    --text-muted: #94a3b8;
-    --heading: #f1f5f9;
-    --primary: #60a5fa;
-    --primary-dark: #93c5fd;
-    --primary-soft: rgba(96, 165, 250, 0.15);
-    --primary-border: rgba(96, 165, 250, 0.35);
-    --primary-contrast: #0f172a;
-    --primary-focus-ring: rgba(96, 165, 250, 0.25);
-    --primary-shadow: rgba(96, 165, 250, 0.25);
-    --track: #334155;
-    --shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.35);
-    --shadow-md: 0 8px 24px rgba(2, 6, 23, 0.45);
-    --shadow: var(--shadow-md);
-    --hero-gradient: linear-gradient(180deg, rgba(96, 165, 250, 0.12) 0%, var(--bg) 100%);
-    --header-bg: rgba(15, 23, 42, 0.92);
-    --footer-bg: #020617;
-    --footer-text: #cbd5e1;
-    --footer-muted: #94a3b8;
-    --cta-bg: #172554;
-    --cta-text: #f1f5f9;
-    --cta-btn-bg: var(--primary);
-    --cta-btn-text: var(--primary-contrast);
-    --cta-btn-hover: var(--primary-dark);
-    --profile-ring: #1e293b;
-    --avatar-bg: rgba(96, 165, 250, 0.15);
-    --tag-bg: #0f172a;
-    --theme-toggle-bg: #1e293b;
-    --theme-toggle-hover: rgba(96, 165, 250, 0.18);
-    --danger: #f87171;
-    --danger-bg: rgba(248, 113, 113, 0.12);
-    --danger-ring: rgba(248, 113, 113, 0.25);
 }
 
 /* รีเซ็ตค่าเริ่มต้นของเบราว์เซอร์ */
@@ -109,13 +40,12 @@ html {
 
 body {
     font-family: var(--font-body);
-    color: var(--text);
-    background-color: var(--bg);
+    color: var(--color-text);
+    background-color: var(--color-bg);
     line-height: 1.7;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    transition: var(--transition-theme);
 }
 
 h1,
@@ -123,7 +53,6 @@ h2,
 h3 {
     font-family: var(--font-heading);
     line-height: 1.3;
-    transition: color 0.3s ease;
 }
 
 input,
@@ -146,8 +75,7 @@ ul {
     list-style: none;
 }
 
-img,
-svg {
+img {
     max-width: 100%;
     display: block;
 }
@@ -167,10 +95,9 @@ svg {
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: var(--header-bg);
+    background-color: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    transition: var(--transition-theme);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .navbar {
@@ -178,22 +105,14 @@ svg {
     align-items: center;
     justify-content: space-between;
     height: 70px;
-    gap: 12px;
 }
 
 .brand-logo {
     font-family: var(--font-logo);
     font-size: 1.35rem;
     font-weight: 700;
-    color: var(--heading);
+    color: var(--color-secondary);
     letter-spacing: -0.02em;
-    flex-shrink: 0;
-}
-
-.nav-menu {
-    display: flex;
-    align-items: center;
-    gap: 12px;
 }
 
 .nav-list {
@@ -206,51 +125,17 @@ svg {
     padding: 8px 16px;
     border-radius: var(--radius-sm);
     font-weight: 500;
-    color: var(--text);
-    white-space: nowrap;
+    color: var(--color-text);
 }
 
 .nav-link:hover {
-    color: var(--primary);
-    background-color: var(--primary-soft);
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft);
 }
 
 .nav-link.active {
-    color: var(--primary);
-    background-color: var(--primary-soft);
-}
-
-/* ปุ่มสลับโหมดมืด/สว่างใน Navbar */
-.theme-toggle {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background-color: var(--theme-toggle-bg);
-    color: var(--heading);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    cursor: pointer;
-    transition: var(--transition-base), var(--transition-theme);
-}
-
-.theme-toggle:hover {
-    background-color: var(--theme-toggle-hover);
-    border-color: var(--primary);
-    color: var(--primary);
-    transform: translateY(-1px);
-}
-
-.theme-toggle:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-}
-
-.theme-icon {
-    width: 20px;
-    height: 20px;
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft);
 }
 
 /* =========================================
@@ -271,34 +156,34 @@ svg {
 }
 
 .btn-primary {
-    background-color: var(--primary);
-    color: var(--primary-contrast);
+    background-color: var(--color-primary);
+    color: #ffffff;
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-dark);
+    background-color: var(--color-primary-dark);
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px var(--primary-shadow);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
 }
 
 .btn-outline {
     background-color: transparent;
-    color: var(--primary);
-    border-color: var(--primary);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 .btn-outline:hover {
-    background-color: var(--primary-soft);
+    background-color: var(--color-primary-soft);
     transform: translateY(-2px);
 }
 
 .btn-light {
-    background-color: var(--cta-btn-bg);
-    color: var(--cta-btn-text);
+    background-color: #ffffff;
+    color: var(--color-primary);
 }
 
 .btn-light:hover {
-    background-color: var(--cta-btn-hover);
+    background-color: var(--color-primary-soft);
     transform: translateY(-2px);
 }
 
@@ -307,7 +192,6 @@ svg {
    ========================================= */
 .section {
     padding: 72px 0;
-    transition: var(--transition-theme);
 }
 
 section[id] {
@@ -315,20 +199,20 @@ section[id] {
 }
 
 .section-alt {
-    background-color: var(--bg-alt);
+    background-color: var(--color-bg-alt);
 }
 
 .section-title {
     font-size: 1.85rem;
     font-weight: 700;
-    color: var(--heading);
+    color: var(--color-secondary);
     text-align: center;
     margin-bottom: 8px;
 }
 
 .section-subtitle {
     text-align: center;
-    color: var(--text-muted);
+    color: var(--color-text-muted);
     margin-bottom: 40px;
 }
 
@@ -337,8 +221,7 @@ section[id] {
    ========================================= */
 .hero-section {
     padding: 72px 0;
-    background: var(--hero-gradient);
-    transition: var(--transition-theme);
+    background: linear-gradient(180deg, var(--color-primary-soft) 0%, #ffffff 100%);
 }
 
 .hero-container {
@@ -356,19 +239,8 @@ section[id] {
     height: 220px;
     border-radius: 50%;
     object-fit: cover;
-    border: 6px solid var(--profile-ring);
-    box-shadow: var(--shadow);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.avatar-bg {
-    fill: var(--avatar-bg);
-    transition: fill 0.3s ease;
-}
-
-.avatar-fg {
-    fill: var(--primary);
-    transition: fill 0.3s ease;
+    border: 6px solid #ffffff;
+    box-shadow: var(--shadow-md);
 }
 
 .hero-content {
@@ -379,7 +251,7 @@ section[id] {
 .hero-title {
     font-size: clamp(1.75rem, 3.2vw, 2.4rem);
     font-weight: 700;
-    color: var(--heading);
+    color: var(--color-secondary);
     line-height: 1.3;
     margin-top: 0;
     margin-bottom: 8px;
@@ -388,14 +260,14 @@ section[id] {
 .hero-role {
     font-size: clamp(0.98rem, 1.5vw, 1.1rem);
     font-weight: 500;
-    color: var(--primary);
+    color: var(--color-primary);
     line-height: 1.5;
     margin-bottom: 16px;
     overflow-wrap: anywhere;
 }
 
 .hero-bio {
-    color: var(--text);
+    color: var(--color-text);
     max-width: 600px;
     margin-bottom: 24px;
 }
@@ -417,8 +289,8 @@ section[id] {
 }
 
 .info-card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     padding: 20px 22px;
     box-shadow: var(--shadow-sm);
@@ -427,36 +299,36 @@ section[id] {
     gap: 6px;
     height: 100%;
     min-width: 0;
-    transition: var(--transition-base), var(--transition-theme);
+    transition: var(--transition-base);
 }
 
 .info-card:hover {
     transform: translateY(-3px);
-    border-color: var(--primary-border);
+    border-color: #bfdbfe;
 }
 
 .info-label {
     font-size: 0.85rem;
-    color: var(--text-muted);
+    color: var(--color-text-muted);
     font-weight: 500;
 }
 
 .info-value {
     font-size: 0.92rem;
     font-weight: 600;
-    color: var(--heading);
+    color: var(--color-secondary);
     overflow-wrap: anywhere;
 }
 
 .info-link {
-    color: var(--primary);
+    color: var(--color-primary);
     text-decoration: none;
     overflow-wrap: anywhere;
     transition: var(--transition-base);
 }
 
 .info-link:hover {
-    color: var(--primary-dark);
+    color: var(--color-primary-dark);
     text-decoration: underline;
 }
 
@@ -469,8 +341,7 @@ section[id] {
     max-width: 800px;
     margin: 0 auto;
     padding-left: 28px;
-    border-left: 3px solid var(--primary-border);
-    transition: border-color 0.3s ease;
+    border-left: 3px solid #bfdbfe;
 }
 
 .timeline-item {
@@ -489,20 +360,18 @@ section[id] {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background-color: var(--primary);
-    border: 3px solid var(--bg);
-    box-shadow: 0 0 0 3px var(--primary-border);
-    transition: var(--transition-theme);
+    background-color: var(--color-primary);
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 3px #bfdbfe;
 }
 
 .timeline-card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     padding: 22px 24px;
     box-shadow: var(--shadow-sm);
     min-width: 0;
-    transition: var(--transition-theme);
 }
 
 .timeline-year {
@@ -512,18 +381,17 @@ section[id] {
     font-weight: 600;
     line-height: 1.3;
     font-variant-numeric: tabular-nums;
-    color: var(--primary);
-    background-color: var(--primary-soft);
+    color: var(--color-primary);
+    background-color: var(--color-primary-soft);
     padding: 2px 10px;
     border-radius: 999px;
     margin-bottom: 10px;
-    transition: var(--transition-theme);
 }
 
 .timeline-heading {
     font-size: 1.15rem;
     font-weight: 600;
-    color: var(--heading);
+    color: var(--color-secondary);
     margin-bottom: 6px;
     overflow-wrap: anywhere;
 }
@@ -531,14 +399,14 @@ section[id] {
 .timeline-place {
     font-size: 0.95rem;
     font-weight: 500;
-    color: var(--text-muted);
+    color: var(--color-text-muted);
     margin-bottom: 0;
     overflow-wrap: anywhere;
 }
 
 .timeline-place-en {
     font-size: 0.85rem;
-    color: var(--text-muted);
+    color: var(--color-text-muted);
     margin-top: 2px;
     margin-bottom: 0;
     overflow-wrap: anywhere;
@@ -557,20 +425,19 @@ section[id] {
 
 .skills-bars-card,
 .skills-tags-card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     padding: 28px;
     box-shadow: var(--shadow-sm);
     height: 100%;
     min-width: 0;
-    transition: var(--transition-theme);
 }
 
 .card-heading {
     font-size: 1.15rem;
     font-weight: 600;
-    color: var(--heading);
+    color: var(--color-secondary);
     margin-bottom: 20px;
 }
 
@@ -590,7 +457,7 @@ section[id] {
     font-size: 0.95rem;
     font-weight: 500;
     margin-bottom: 8px;
-    color: var(--heading);
+    color: var(--color-secondary);
 }
 
 .skill-header span:first-child {
@@ -607,18 +474,17 @@ section[id] {
 .progress-track {
     width: 100%;
     height: 10px;
-    background-color: var(--track);
+    background-color: #e2e8f0;
     border-radius: 999px;
     overflow: hidden;
-    transition: var(--transition-theme);
 }
 
 .progress-fill {
     width: 0;
     height: 100%;
-    background-color: var(--primary);
+    background-color: var(--color-primary);
     border-radius: 999px;
-    transition: width 1s ease-out, background-color 0.3s ease;
+    transition: width 1s ease-out;
 }
 
 .tag-list {
@@ -631,20 +497,20 @@ section[id] {
 
 .skill-tag {
     padding: 8px 14px;
-    background-color: var(--primary-soft);
-    color: var(--primary);
-    border: 1px solid var(--primary-border);
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+    border: 1px solid #bfdbfe;
     border-radius: 999px;
     font-size: 0.9rem;
     font-weight: 500;
     max-width: 100%;
     overflow-wrap: anywhere;
-    transition: var(--transition-base), var(--transition-theme);
+    transition: var(--transition-base);
 }
 
 .skill-tag:hover {
-    background-color: var(--primary);
-    color: var(--primary-contrast);
+    background-color: var(--color-primary);
+    color: #ffffff;
 }
 
 /* =========================================
@@ -657,8 +523,8 @@ section[id] {
 }
 
 .project-card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     padding: 26px;
     box-shadow: var(--shadow-sm);
@@ -666,32 +532,32 @@ section[id] {
     flex-direction: column;
     height: 100%;
     min-width: 0;
-    transition: var(--transition-base), var(--transition-theme);
+    transition: var(--transition-base);
 }
 
 .project-card:hover {
     transform: translateY(-4px);
-    box-shadow: var(--shadow);
-    border-color: var(--primary-border);
+    box-shadow: var(--shadow-md);
+    border-color: #bfdbfe;
 }
 
 .project-tag {
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--primary);
+    color: var(--color-primary);
     margin-bottom: 8px;
 }
 
 .project-title {
     font-size: 1.2rem;
     font-weight: 600;
-    color: var(--heading);
+    color: var(--color-secondary);
     margin-bottom: 10px;
 }
 
 .project-desc {
     font-size: 0.95rem;
-    color: var(--text);
+    color: var(--color-text);
     margin-bottom: 18px;
     flex: 1;
 }
@@ -706,13 +572,12 @@ section[id] {
 .project-tech span {
     font-size: 0.8rem;
     padding: 4px 10px;
-    background-color: var(--tag-bg);
-    border: 1px solid var(--border);
+    background-color: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
     border-radius: 6px;
-    color: var(--text-muted);
+    color: var(--color-text-muted);
     max-width: 100%;
     overflow-wrap: anywhere;
-    transition: var(--transition-theme);
 }
 
 /* =========================================
@@ -725,8 +590,8 @@ section[id] {
 }
 
 .hobby-card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     padding: 24px 20px;
     text-align: center;
@@ -735,7 +600,7 @@ section[id] {
     flex-direction: column;
     height: 100%;
     min-width: 0;
-    transition: var(--transition-base), var(--transition-theme);
+    transition: var(--transition-base);
 }
 
 .hobby-card:hover {
@@ -751,14 +616,14 @@ section[id] {
 .hobby-card h3 {
     font-size: 1.05rem;
     font-weight: 600;
-    color: var(--heading);
+    color: var(--color-secondary);
     margin-bottom: 8px;
     overflow-wrap: anywhere;
 }
 
 .hobby-card p {
     font-size: 0.9rem;
-    color: var(--text-muted);
+    color: var(--color-text-muted);
     overflow-wrap: anywhere;
 }
 
@@ -767,10 +632,9 @@ section[id] {
    ========================================= */
 .cta-section {
     padding: 64px 0;
-    background-color: var(--cta-bg);
-    color: var(--cta-text);
+    background-color: var(--color-primary);
+    color: #ffffff;
     text-align: center;
-    transition: var(--transition-theme);
 }
 
 .cta-box h2 {
@@ -787,8 +651,7 @@ section[id] {
    หน้าฟอร์มติดต่อ (contact.html)
    ========================================= */
 .contact-main {
-    background-color: var(--bg-alt);
-    transition: var(--transition-theme);
+    background-color: var(--color-bg-alt);
 }
 
 /* ใช้ความกว้างเดียวกับ .container (1100px) เพื่อให้ทุก section สม่ำเสมอ */
@@ -804,22 +667,21 @@ section[id] {
     display: inline-flex;
     align-items: center;
     font-weight: 500;
-    color: var(--primary);
+    color: var(--color-primary);
     padding: 6px 0;
 }
 
 .back-link:hover {
-    color: var(--primary-dark);
+    color: var(--color-primary-dark);
     transform: translateX(-3px);
 }
 
 .contact-card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: 36px;
-    box-shadow: var(--shadow);
-    transition: var(--transition-theme);
+    box-shadow: var(--shadow-md);
 }
 
 .contact-header {
@@ -829,12 +691,12 @@ section[id] {
 .contact-title {
     font-size: 1.85rem;
     font-weight: 700;
-    color: var(--heading);
+    color: var(--color-secondary);
     margin-bottom: 6px;
 }
 
 .contact-subtitle {
-    color: var(--text-muted);
+    color: var(--color-text-muted);
     font-size: 0.95rem;
 }
 
@@ -845,12 +707,12 @@ section[id] {
 .form-label {
     display: block;
     font-weight: 500;
-    color: var(--heading);
+    color: var(--color-secondary);
     margin-bottom: 8px;
 }
 
 .required-mark {
-    color: var(--danger);
+    color: var(--color-error);
 }
 
 .form-control {
@@ -858,22 +720,17 @@ section[id] {
     padding: 12px 14px;
     font-family: inherit;
     font-size: 1rem;
-    color: var(--heading);
-    background-color: var(--surface);
-    border: 1.5px solid var(--border);
+    color: var(--color-secondary);
+    background-color: #ffffff;
+    border: 1.5px solid var(--color-border);
     border-radius: var(--radius-sm);
-    transition: var(--transition-base), var(--transition-theme);
-}
-
-.form-control::placeholder {
-    color: var(--text-muted);
-    opacity: 1;
+    transition: var(--transition-base);
 }
 
 .form-control:focus {
     outline: none;
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px var(--primary-focus-ring);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 .form-textarea {
@@ -883,12 +740,12 @@ section[id] {
 
 /* สถานะเมื่อข้อมูลไม่ถูกต้อง (กรอบสีแดงและข้อความสีแดง) */
 .form-control.input-error {
-    border-color: var(--danger);
-    background-color: var(--danger-bg);
+    border-color: var(--color-error);
+    background-color: var(--color-error-bg);
 }
 
 .form-control.input-error:focus {
-    box-shadow: 0 0 0 3px var(--danger-ring);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
 }
 
 .error-message {
@@ -896,7 +753,7 @@ section[id] {
     min-height: 20px;
     margin-top: 6px;
     font-size: 0.875rem;
-    color: var(--danger);
+    color: var(--color-error);
 }
 
 .form-actions {
@@ -913,11 +770,10 @@ section[id] {
    Footer
    ========================================= */
 .site-footer {
-    background-color: var(--footer-bg);
-    color: var(--footer-text);
+    background-color: var(--color-secondary);
+    color: #cbd5e1;
     padding: 28px 0;
     font-size: 0.9rem;
-    transition: var(--transition-theme);
 }
 
 .footer-content {
@@ -928,7 +784,7 @@ section[id] {
 }
 
 .footer-note {
-    color: var(--footer-muted);
+    color: #94a3b8;
 }
 
 /* =========================================
@@ -1024,61 +880,8 @@ section[id] {
         height: 170px;
     }
 
-    .brand-logo {
-        font-size: 1.2rem;
-    }
-
-    .nav-menu {
-        gap: 8px;
-    }
-
-    .nav-list {
-        gap: 4px;
-    }
-
     .nav-link {
-        padding: 6px 10px;
-        font-size: 0.9rem;
-    }
-}
-
-/* =========================================
-   ปิด Transition เมื่อผู้ใช้เปิด Reduced Motion
-   ========================================= */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    body,
-    h1,
-    h2,
-    h3,
-    .site-header,
-    .theme-toggle,
-    .section,
-    .hero-section,
-    .profile-image,
-    .avatar-bg,
-    .avatar-fg,
-    .info-card,
-    .timeline,
-    .timeline-dot,
-    .timeline-card,
-    .timeline-year,
-    .skills-bars-card,
-    .skills-tags-card,
-    .progress-track,
-    .progress-fill,
-    .skill-tag,
-    .project-card,
-    .project-tech span,
-    .hobby-card,
-    .cta-section,
-    .contact-main,
-    .contact-card,
-    .form-control,
-    .site-footer {
-        transition: none;
+        padding: 6px 12px;
+        font-size: 0.95rem;
     }
 }

@@ -3,33 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff">
     <meta name="description" content="ประวัติส่วนตัว วรวุฒิ พวงมาลัย นักศึกษาสาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี สนใจด้านการพัฒนาเว็บไซต์ การออกแบบ UI/UX การทดสอบซอฟต์แวร์ และการพัฒนาเกม 2D Pixel-Art">
     <meta name="author" content="วรวุฒิ พวงมาลัย">
     <title>ประวัติส่วนตัว | วรวุฒิ พวงมาลัย</title>
-    <!-- ตั้งค่าธีมก่อนโหลด CSS เพื่อป้องกันหน้าเว็บกะพริบสีผิด (FOUC) -->
-    <script>
-        (function () {
-            var theme = 'light';
-            try {
-                var saved = localStorage.getItem('theme');
-                if (saved === 'light' || saved === 'dark') {
-                    theme = saved;
-                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    theme = 'dark';
-                }
-            } catch (e) {
-                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-                    theme = 'dark';
-                }
-            }
-            document.documentElement.setAttribute('data-theme', theme);
-            var metaThemeColor = document.querySelector('meta[name="theme-color"]');
-            if (metaThemeColor) {
-                metaThemeColor.setAttribute('content', theme === 'dark' ? '#0f172a' : '#ffffff');
-            }
-        })();
-    </script>
     <!-- นำเข้าฟอนต์ Anuphan, IBM Plex Sans Thai และ Space Grotesk จาก Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,11 +24,6 @@
                     <li><a href="#intro" class="nav-link active">ประวัติส่วนตัว</a></li>
                     <li><a href="contact.html" class="nav-link">ติดต่อ</a></li>
                 </ul>
-                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="สลับเป็นโหมดมืด" title="สลับเป็นโหมดมืด">
-                    <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </button>
             </nav>
         </div>
     </header>
@@ -63,12 +34,12 @@
         <section class="hero-section" id="intro">
             <div class="container hero-container">
                 <div class="hero-image-wrapper">
-                    <!-- ไอคอนรูปโปรไฟล์ Placeholder แบบ Inline SVG เพื่อปรับสีตามโหมดมืด/สว่างอัตโนมัติ -->
-                    <svg viewBox="0 0 240 240" class="profile-image" role="img" aria-label="รูปโปรไฟล์ของวรวุฒิ พวงมาลัย">
-                        <rect width="240" height="240" class="avatar-bg"></rect>
-                        <circle cx="120" cy="92" r="44" class="avatar-fg"></circle>
-                        <path d="M44 218c0-42 34-70 76-70s76 28 76 70" class="avatar-fg"></path>
-                    </svg>
+                    <!-- รูปโปรไฟล์ Placeholder (สามารถเปลี่ยน src เป็น path รูปจริงของคุณ เช่น images/profile.jpg) -->
+                    <img
+                        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><rect width='240' height='240' fill='%23dbeafe'/><circle cx='120' cy='92' r='44' fill='%232563eb'/><path d='M44 218c0-42 34-70 76-70s76 28 76 70' fill='%232563eb'/></svg>"
+                        alt="รูปโปรไฟล์ของวรวุฒิ พวงมาลัย"
+                        class="profile-image"
+                    >
                 </div>
                 <div class="hero-content">
                     <!-- ชื่อ-นามสกุล และตำแหน่งงาน (แก้ไขเป็นข้อมูลจริงของคุณ) -->
