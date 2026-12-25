@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2ebe0"/>
+      <stop offset="100%" stop-color="#e3d7c4"/>
+    </linearGradient>
+    <linearGradient id="knitBase" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#c45c3c"/>
+      <stop offset="55%" stop-color="#b85234"/>
+      <stop offset="100%" stop-color="#9c4126"/>
+    </linearGradient>
+    <pattern id="ribPattern" width="14" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 3 0 L 7 8 L 3 16" fill="none" stroke="#8f3b22" stroke-width="1.1" opacity="0.4"/>
+      <path d="M 11 0 L 7 8 L 11 16" fill="none" stroke="#e0896c" stroke-width="1" opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <!-- Cream backdrop with soft editorial frame -->
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="300" r="195" fill="#ebe1d2" stroke="#d5c8b5" stroke-width="1"/>
+
+  <!-- Soft shadow -->
+  <path d="M 244 176 L 170 228 L 146 392 L 194 402 L 218 286 L 218 446 L 382 446 L 382 286 L 406 402 L 454 392 L 430 228 L 356 176 Z"
+        fill="#171614" opacity="0.1" transform="translate(8, 12)"/>
+
+  <!-- Main Terracotta Knit Sweater -->
+  <path d="M 246 172 L 172 224 L 148 388 L 196 398 L 220 282 L 220 442 L 380 442 L 380 282 L 404 398 L 452 388 L 428 224 L 354 172 Q 300 184 246 172 Z"
+        fill="url(#knitBase)" stroke="#171614" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M 246 172 L 172 224 L 148 388 L 196 398 L 220 282 L 220 442 L 380 442 L 380 282 L 404 398 L 452 388 L 428 224 L 354 172 Q 300 184 246 172 Z"
+        fill="url(#ribPattern)"/>
+
+  <!-- Cream contrast yoke band -->
+  <path d="M 222 252 Q 300 278 378 252 L 372 228 Q 300 250 228 228 Z" fill="#f7f3eb" stroke="#171614" stroke-width="1.4"/>
+  <!-- Small geometric knit diamond motif -->
+  <path d="M 248 247 L 256 239 L 264 247 L 256 255 Z M 274 252 L 282 244 L 290 252 L 282 260 Z M 310 252 L 318 244 L 326 252 L 318 260 Z M 336 247 L 344 239 L 352 247 L 344 255 Z"
+        fill="#171614" opacity="0.82"/>
+
+  <!-- Ribbed turtleneck / crew collar -->
+  <path d="M 250 172 Q 300 188 350 172 L 346 146 Q 300 158 254 146 Z" fill="#9c4126" stroke="#171614" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M 264 150 L 264 175 M 278 153 L 278 179 M 292 155 L 292 181 M 308 155 L 308 181 M 322 153 L 322 179 M 336 150 L 336 175"
+        stroke="#f7f3eb" stroke-width="1.2" opacity="0.35"/>
+
+  <!-- Center cable knit braids -->
+  <path d="M 278 278 Q 270 296 278 314 Q 286 332 278 350 Q 270 368 278 386 Q 286 404 278 418"
+        fill="none" stroke="#f7f3eb" stroke-width="3.2" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 322 278 Q 330 296 322 314 Q 314 332 322 350 Q 330 368 322 386 Q 314 404 322 418"
+        fill="none" stroke="#f7f3eb" stroke-width="3.2" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 300 282 L 300 416" fill="none" stroke="#8f3b22" stroke-width="2" opacity="0.5"/>
+
+  <!-- Ribbed hem -->
+  <rect x="220" y="420" width="160" height="24" fill="#9c4126" stroke="#171614" stroke-width="1.6"/>
+  <path d="M 234 420 V 444 M 248 420 V 444 M 262 420 V 444 M 276 420 V 444 M 290 420 V 444 M 304 420 V 444 M 318 420 V 444 M 332 420 V 444 M 346 420 V 444 M 360 420 V 444"
+        stroke="#f7f3eb" stroke-width="1.2" opacity="0.32"/>
+
+  <!-- Ribbed sleeve cuffs -->
+  <path d="M 148 382 L 196 392 L 192 408 L 145 398 Z" fill="#9c4126" stroke="#171614" stroke-width="1.6"/>
+  <path d="M 452 382 L 404 392 L 408 408 L 455 398 Z" fill="#9c4126" stroke="#171614" stroke-width="1.6"/>
+
+  <!-- Raglan seam lines -->
+  <path d="M 246 172 Q 238 228 220 282" fill="none" stroke="#171614" stroke-width="1.4" opacity="0.6"/>
+  <path d="M 354 172 Q 362 228 380 282" fill="none" stroke="#171614" stroke-width="1.4" opacity="0.6"/>
+</svg>

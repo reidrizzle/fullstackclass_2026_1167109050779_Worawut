@@ -1,0 +1,723 @@
+/* =========================================
+   1. Editorial Boutique Palette & Typography
+   ========================================= */
+:root {
+  --bg-cream: #f7f3eb;
+  --bg-surface: #fdfbf7;
+  --bg-placeholder: #ece5d8;
+  --ink: #171614;
+  --ink-muted: #615b52;
+  --rule: #d5ccc0;
+  --rule-strong: #171614;
+  --terracotta: #b85234;
+  --terracotta-dark: #943d23;
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-cream);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.text-muted-ink {
+  color: var(--ink-muted);
+}
+
+.text-terracotta {
+  color: var(--terracotta);
+}
+
+.border-bottom-ink {
+  border-bottom: 1px solid var(--rule);
+}
+
+.border-top-ink {
+  border-top: 1px solid var(--rule);
+}
+
+/* Small capitals label style for categories & micro-headings */
+.small-caps {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+/* =========================================
+   2. Navbar
+   ========================================= */
+.boutique-navbar {
+  background-color: rgba(247, 243, 235, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.9rem 0;
+}
+
+.boutique-brand {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.boutique-brand:hover {
+  color: var(--terracotta);
+}
+
+.btn-editorial-link {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.25rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-editorial-link:hover {
+  color: var(--terracotta);
+  border-bottom-color: var(--terracotta);
+}
+
+.btn-cart-trigger {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.btn-cart-trigger:hover {
+  background-color: var(--ink);
+  color: var(--bg-cream);
+}
+
+.cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background-color: var(--terracotta);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: 0;
+}
+
+/* =========================================
+   3. Featured Product Showcase
+   ========================================= */
+.featured-showcase {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+}
+
+.featured-media {
+  position: relative;
+  min-height: 400px;
+  height: 440px;
+  overflow: hidden;
+  border-right: 1px solid var(--rule);
+  background-color: var(--bg-placeholder);
+}
+
+.featured-media img,
+.product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.featured-body {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0.6rem 0 0.9rem;
+}
+
+.featured-price {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  color: var(--ink);
+}
+
+/* =========================================
+   4. Sharp Editorial Buttons
+   ========================================= */
+.btn-terracotta {
+  background-color: var(--terracotta);
+  color: #fff;
+  border: 1px solid var(--terracotta);
+  border-radius: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.4rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-terracotta:hover:not(:disabled) {
+  background-color: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
+  color: #fff;
+}
+
+.btn-terracotta:disabled {
+  background-color: #c8bfb2;
+  border-color: #c8bfb2;
+  color: #fdfbf7;
+}
+
+.btn-terracotta-outline {
+  background: transparent;
+  color: var(--terracotta);
+  border: 1px solid var(--terracotta);
+  border-radius: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 1rem;
+  transition: all 0.2s ease;
+}
+
+.btn-terracotta-outline:hover {
+  background-color: var(--terracotta);
+  color: #fff;
+}
+
+.btn-ink {
+  background-color: var(--ink);
+  color: var(--bg-cream);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.3rem;
+}
+
+.btn-ink:hover {
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+  color: #fff;
+}
+
+.btn-editorial-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.btn-editorial-outline:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* =========================================
+   5. Left Sidebar: Category Menu, Search & Sort
+   ========================================= */
+.sidebar-inner {
+  position: sticky;
+  top: 86px;
+}
+
+.sidebar-block {
+  border-bottom: 1px solid var(--rule);
+}
+
+.sidebar-heading {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  margin-bottom: 0.9rem;
+}
+
+.category-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-left: 2px solid transparent;
+  padding: 0.5rem 0 0.5rem 0.75rem;
+  text-align: left;
+  font-size: 0.96rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-item:hover {
+  color: var(--ink);
+  border-left-color: var(--rule);
+}
+
+.category-item.active {
+  color: var(--terracotta);
+  font-weight: 600;
+  border-left-color: var(--terracotta);
+}
+
+.category-count {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.search-underline {
+  border-bottom: 1px solid var(--ink);
+  padding: 0.35rem 0;
+}
+
+.search-underline input::placeholder {
+  color: #8f887d;
+}
+
+.sort-editorial {
+  border-radius: 0;
+  border: 1px solid var(--rule);
+  background-color: var(--bg-surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+  padding: 0.55rem 2.2rem 0.55rem 0.75rem;
+  box-shadow: none !important;
+}
+
+.sort-editorial:focus {
+  border-color: var(--terracotta);
+}
+
+/* =========================================
+   6. Mixed-Size Magazine Product Grid
+   ========================================= */
+.catalog-heading {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 600;
+}
+
+.magazine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem 1.35rem;
+}
+
+/* Large editorial feature cards span 2 columns on desktop */
+.product-card.is-large {
+  grid-column: span 2;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+/* Tall Photo Frame */
+.photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: var(--bg-placeholder);
+  border: 1px solid var(--rule);
+}
+
+/* Keep large 2-col cards nicely proportioned without becoming excessively tall */
+.product-card.is-large .photo-wrap {
+  aspect-ratio: 4 / 3.1;
+}
+
+.photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .photo-wrap img {
+  transform: scale(1.03);
+}
+
+/* Editorial Placeholder Box (shown until user puts image in /images) */
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.25rem;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.5px), rgba(23, 22, 20, 0.08) 50%, transparent calc(50% + 0.5px)),
+    var(--bg-placeholder);
+  color: var(--ink-muted);
+}
+
+.placeholder-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid rgba(23, 22, 20, 0.18);
+  padding: 0.35rem 0.65rem;
+  background-color: rgba(247, 243, 235, 0.85);
+}
+
+.placeholder-path {
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  color: #7c7468;
+  font-family: monospace;
+  background-color: rgba(247, 243, 235, 0.8);
+  padding: 0.15rem 0.45rem;
+}
+
+/* Hover "Add to cart" overlay button */
+.card-add-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  border-radius: 0;
+  background-color: rgba(23, 22, 20, 0.92);
+  color: var(--bg-cream);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.85rem 1rem;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.product-card:hover .card-add-overlay,
+.photo-wrap:focus-within .card-add-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-add-overlay:hover {
+  background-color: var(--terracotta);
+  border-top-color: var(--terracotta);
+}
+
+/* Always show Add to Cart button on phones & touch devices */
+@media (hover: none), (max-width: 767.98px) {
+  .card-add-overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Card Meta: Name & Price on one line, Category in small caps */
+.card-meta {
+  padding-top: 0.8rem;
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.card-name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+.card-price {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.card-category {
+  margin-top: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--terracotta);
+}
+
+.empty-editorial {
+  border: 1px solid var(--rule);
+  background-color: var(--bg-surface);
+}
+
+/* =========================================
+   7. Slide-Out Cart Drawer
+   ========================================= */
+.cart-drawer {
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--ink);
+  width: min(420px, 100vw) !important;
+}
+
+.cart-items-list {
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cart-item-thumb {
+  width: 64px;
+  height: 82px;
+  border: 1px solid var(--rule);
+  background-color: var(--bg-placeholder);
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.cart-item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.qty-btn:hover {
+  border-color: var(--ink);
+  background-color: var(--ink);
+  color: var(--bg-cream);
+}
+
+.remove-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.remove-btn:hover {
+  color: var(--terracotta);
+}
+
+/* =========================================
+   8. Modal, Inputs, Toast & Footer
+   ========================================= */
+.editorial-modal {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+}
+
+.editorial-input {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background-color: transparent;
+  color: var(--ink);
+  padding: 0.55rem 0;
+  box-shadow: none !important;
+}
+
+.editorial-input:focus {
+  border-bottom-color: var(--terracotta);
+  background-color: transparent;
+}
+
+.editorial-input.is-invalid {
+  border-bottom-color: #b42318;
+}
+
+.editorial-addon {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background-color: transparent;
+  color: var(--ink);
+  padding-left: 0;
+  font-weight: 600;
+}
+
+.editorial-toast {
+  background-color: var(--ink);
+  color: var(--bg-cream);
+  border: 1px solid var(--ink);
+  border-left: 4px solid var(--terracotta);
+  border-radius: 0;
+}
+
+.boutique-footer {
+  border-top: 1px solid var(--rule);
+  background-color: var(--bg-surface);
+}
+
+/* =========================================
+   9. Responsive Adjustments
+   ========================================= */
+@media (max-width: 991.98px) {
+  .featured-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-media {
+    min-height: 300px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .featured-body {
+    padding: 1.75rem;
+  }
+
+  .sidebar-inner {
+    position: static;
+  }
+
+  /* Horizontal scrollable category bar on tablet/phone */
+  .category-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .category-item {
+    width: auto;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    padding: 0.35rem 0;
+    gap: 0.4rem;
+  }
+
+  .category-item.active {
+    border-left-color: transparent;
+    border-bottom-color: var(--terracotta);
+  }
+
+  .magazine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-card.is-large {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .magazine-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .product-card.is-large {
+    grid-column: span 1;
+  }
+
+  .product-card.is-large .photo-wrap {
+    aspect-ratio: 3 / 4;
+  }
+}

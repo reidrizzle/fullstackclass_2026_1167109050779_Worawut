@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4ede2"/>
+      <stop offset="100%" stop-color="#e5dac8"/>
+    </linearGradient>
+    <linearGradient id="lensGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3c3733"/>
+      <stop offset="50%" stop-color="#171614"/>
+      <stop offset="100%" stop-color="#2c2420"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#171614" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#171614" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream editorial backdrop -->
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="295" r="190" fill="#ebe1d2" stroke="#d5c8b5" stroke-width="1"/>
+  <rect x="0" y="425" width="600" height="175" fill="#e0d4c0"/>
+  <line x1="0" y1="425" x2="600" y2="425" stroke="#c8b9a3" stroke-width="1.2"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="300" cy="422" rx="142" ry="17" fill="url(#shadow)"/>
+
+  <!-- Top instant photo peeking slightly behind/from top? Better: classic clean camera body -->
+  <!-- Shutter & top plate bumps -->
+  <rect x="200" y="192" width="52" height="22" rx="4" fill="#b85234" stroke="#171614" stroke-width="1.5"/>
+  <rect x="210" y="182" width="32" height="12" rx="3" fill="#fdfbf7" stroke="#171614" stroke-width="1.5"/>
+  <rect x="364" y="198" width="44" height="16" rx="3" fill="#2c2623"/>
+
+  <!-- Camera body -->
+  <rect x="172" y="210" width="256" height="202" rx="22" fill="#fdfbf7" stroke="#171614" stroke-width="2.2"/>
+  <!-- Terracotta leather wrap band -->
+  <rect x="172" y="268" width="256" height="92" fill="#b85234"/>
+  <line x1="172" y1="268" x2="428" y2="268" stroke="#171614" stroke-width="1.8"/>
+  <line x1="172" y1="360" x2="428" y2="360" stroke="#171614" stroke-width="1.8"/>
+
+  <!-- Vertical editorial color stripe accent -->
+  <rect x="206" y="211" width="12" height="200" fill="#171614" opacity="0.1"/>
+
+  <!-- Built-in flash window -->
+  <rect x="336" y="228" width="66" height="26" rx="5" fill="#e8e0d2" stroke="#171614" stroke-width="1.6"/>
+  <line x1="348" y1="228" x2="348" y2="254" stroke="#c8bdae" stroke-width="1"/>
+  <line x1="360" y1="228" x2="360" y2="254" stroke="#c8bdae" stroke-width="1"/>
+  <line x1="372" y1="228" x2="372" y2="254" stroke="#c8bdae" stroke-width="1"/>
+  <line x1="384" y1="228" x2="384" y2="254" stroke="#c8bdae" stroke-width="1"/>
+
+  <!-- Optical viewfinder -->
+  <rect x="198" y="228" width="38" height="26" rx="5" fill="#1c1917" stroke="#171614" stroke-width="1.5"/>
+  <rect x="205" y="234" width="24" height="14" rx="2" fill="#46403b"/>
+  <circle cx="212" cy="239" r="3" fill="#f7f3eb" opacity="0.45"/>
+
+  <!-- Self-timer LED -->
+  <circle cx="256" cy="241" r="6" fill="#171614"/>
+  <circle cx="256" cy="241" r="3" fill="#b85234"/>
+
+  <!-- Instant film ejection slot -->
+  <rect x="210" y="388" width="180" height="8" rx="4" fill="#171614"/>
+
+  <!-- Center Lens Assembly -->
+  <circle cx="300" cy="316" r="66" fill="#171614"/>
+  <circle cx="300" cy="316" r="57" fill="#fdfbf7" stroke="#171614" stroke-width="1.5"/>
+  <circle cx="300" cy="316" r="50" fill="#221e1c"/>
+  <circle cx="300" cy="316" r="40" fill="none" stroke="#615a52" stroke-width="1.5"/>
+  <circle cx="300" cy="316" r="30" fill="url(#lensGlass)" stroke="#b85234" stroke-width="2"/>
+  <circle cx="300" cy="316" r="14" fill="#0e0d0c"/>
+
+  <!-- Lens glass reflections -->
+  <ellipse cx="288" cy="303" rx="9" ry="5" transform="rotate(-35 288 303)" fill="#f7f3eb" opacity="0.55"/>
+  <circle cx="313" cy="328" r="4" fill="#b85234" opacity="0.65"/>
+
+  <!-- Printed instant photo tucked gently beside corner -->
+  <g transform="rotate(8 430 390)">
+    <rect x="372" y="330" width="76" height="94" rx="2" fill="#fdfbf7" stroke="#171614" stroke-width="1.6"/>
+    <rect x="379" y="337" width="62" height="62" fill="#dfd2be"/>
+    <circle cx="410" cy="362" r="13" fill="#b85234"/>
+    <path d="M 379 399 L 398 378 L 414 391 L 427 374 L 441 399 Z" fill="#171614" opacity="0.78"/>
+  </g>
+</svg>

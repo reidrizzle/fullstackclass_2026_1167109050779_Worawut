@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3ece1"/>
+      <stop offset="100%" stop-color="#e4d9c7"/>
+    </linearGradient>
+    <linearGradient id="linen" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#fdfbf7"/>
+      <stop offset="65%" stop-color="#f5efe4"/>
+      <stop offset="100%" stop-color="#ebe1d2"/>
+    </linearGradient>
+    <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="4" x2="8" y2="4" stroke="#d9cfbf" stroke-width="0.6" opacity="0.45"/>
+      <line x1="4" y1="0" x2="4" y2="8" stroke="#d9cfbf" stroke-width="0.6" opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <!-- Cream editorial backdrop -->
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <rect x="130" y="95" width="340" height="410" fill="#ece3d5" stroke="#d5c8b5" stroke-width="1"/>
+
+  <!-- Subtle wooden hanger -->
+  <path d="M 300 132 C 300 116, 316 112, 316 124 C 316 132, 304 134, 300 144" fill="none" stroke="#171614" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 222 178 L 300 144 L 378 178" fill="none" stroke="#b85234" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 222 178 L 300 144 L 378 178" fill="none" stroke="#8f3b22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Soft shadow behind shirt -->
+  <path d="M 235 190 L 166 250 L 194 316 L 222 292 L 222 454 Q 300 472 378 454 L 378 292 L 406 316 L 434 250 L 365 190 Z"
+        fill="#171614" opacity="0.08" transform="translate(8, 12)"/>
+
+  <!-- Main Linen Shirt silhouette (relaxed rolled-sleeve cut) -->
+  <path d="M 238 182 L 162 246 L 190 314 L 224 288 L 224 448 Q 300 468 376 448 L 376 288 L 410 314 L 438 246 L 362 182 Q 300 198 238 182 Z"
+        fill="url(#linen)" stroke="#171614" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M 238 182 L 162 246 L 190 314 L 224 288 L 224 448 Q 300 468 376 448 L 376 288 L 410 314 L 438 246 L 362 182 Q 300 198 238 182 Z"
+        fill="url(#weave)"/>
+
+  <!-- Sleeve cuffs -->
+  <path d="M 162 246 L 178 232 L 206 298 L 190 314 Z" fill="#efe6d8" stroke="#171614" stroke-width="1.4" opacity="0.8"/>
+  <path d="M 438 246 L 422 232 L 394 298 L 410 314 Z" fill="#efe6d8" stroke="#171614" stroke-width="1.4" opacity="0.8"/>
+
+  <!-- Subtle shoulder & drape lines -->
+  <path d="M 224 288 L 234 226" fill="none" stroke="#c8bdae" stroke-width="1.4"/>
+  <path d="M 376 288 L 366 226" fill="none" stroke="#c8bdae" stroke-width="1.4"/>
+  <path d="M 248 310 Q 252 385 245 445" fill="none" stroke="#d5cab9" stroke-width="1.4"/>
+  <path d="M 352 315 Q 348 380 355 442" fill="none" stroke="#d5cab9" stroke-width="1.4"/>
+
+  <!-- Inside back neck label -->
+  <path d="M 258 184 Q 300 206 342 184 Q 300 174 258 184 Z" fill="#e6dccb" stroke="#171614" stroke-width="1.4"/>
+  <rect x="284" y="191" width="32" height="10" fill="#b85234"/>
+
+  <!-- Camp collar flaps -->
+  <path d="M 258 184 L 244 226 L 284 242 L 300 218 Z" fill="#fdfbf7" stroke="#171614" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M 342 184 L 356 226 L 316 242 L 300 218 Z" fill="#fdfbf7" stroke="#171614" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Center button placket -->
+  <line x1="300" y1="218" x2="300" y2="458" stroke="#171614" stroke-width="1.4"/>
+  <line x1="292" y1="230" x2="292" y2="458" stroke="#d5cab9" stroke-width="1"/>
+  <line x1="308" y1="230" x2="308" y2="458" stroke="#d5cab9" stroke-width="1"/>
+
+  <!-- Terracotta shell buttons -->
+  <circle cx="300" cy="256" r="4.5" fill="#b85234" stroke="#171614" stroke-width="1"/>
+  <circle cx="300" cy="298" r="4.5" fill="#b85234" stroke="#171614" stroke-width="1"/>
+  <circle cx="300" cy="340" r="4.5" fill="#b85234" stroke="#171614" stroke-width="1"/>
+  <circle cx="300" cy="382" r="4.5" fill="#b85234" stroke="#171614" stroke-width="1"/>
+  <circle cx="300" cy="424" r="4.5" fill="#b85234" stroke="#171614" stroke-width="1"/>
+
+  <!-- Chest patch pocket -->
+  <path d="M 320 278 L 358 278 L 358 314 Q 339 322 320 314 Z" fill="#f5efe4" stroke="#171614" stroke-width="1.4"/>
+  <line x1="320" y1="286" x2="358" y2="286" stroke="#b85234" stroke-width="1.2"/>
+</svg>

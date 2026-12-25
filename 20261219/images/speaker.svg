@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2ebe0"/>
+      <stop offset="100%" stop-color="#e3d8c6"/>
+    </linearGradient>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b2622"/>
+      <stop offset="45%" stop-color="#1c1917"/>
+      <stop offset="100%" stop-color="#12100f"/>
+    </linearGradient>
+    <linearGradient id="terraGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cb6444"/>
+      <stop offset="100%" stop-color="#9e4126"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#171614" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#171614" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grille" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.1" fill="#0d0b0a"/>
+    </pattern>
+  </defs>
+
+  <!-- Editorial cream backdrop & subtle architectural arch -->
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="295" r="195" fill="#e9dfd0" stroke="#d5c8b5" stroke-width="1"/>
+  <rect x="0" y="425" width="600" height="175" fill="#dfd2be"/>
+  <line x1="0" y1="425" x2="600" y2="425" stroke="#c8b9a3" stroke-width="1.2"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="300" cy="422" rx="145" ry="18" fill="url(#shadow)"/>
+
+  <!-- Leather carry strap -->
+  <path d="M 225 225 C 225 148, 375 148, 375 225" fill="none" stroke="#b85234" stroke-width="11" stroke-linecap="round"/>
+  <path d="M 225 225 C 225 148, 375 148, 375 225" fill="none" stroke="#8f3b22" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <!-- Strap brass pins -->
+  <circle cx="225" cy="222" r="7" fill="#d9c6a5" stroke="#171614" stroke-width="1.5"/>
+  <circle cx="375" cy="222" r="7" fill="#d9c6a5" stroke="#171614" stroke-width="1.5"/>
+
+  <!-- Main wireless speaker cabinet -->
+  <rect x="176" y="216" width="248" height="202" rx="26" fill="url(#bodyGrad)"/>
+  <rect x="182" y="222" width="236" height="190" rx="21" fill="none" stroke="#3c3530" stroke-width="1.5"/>
+
+  <!-- Top terracotta control band -->
+  <rect x="176" y="216" width="248" height="32" rx="16" fill="url(#terraGrad)"/>
+  <rect x="176" y="232" width="248" height="16" fill="url(#terraGrad)"/>
+  <line x1="176" y1="248" x2="424" y2="248" stroke="#171614" stroke-width="2"/>
+
+  <!-- Subtle top control buttons -->
+  <circle cx="262" cy="232" r="4.5" fill="#f7f3eb" opacity="0.9"/>
+  <circle cx="288" cy="232" r="4.5" fill="#f7f3eb" opacity="0.9"/>
+  <rect x="308" y="228" width="26" height="8" rx="4" fill="#f7f3eb" opacity="0.9"/>
+  <circle cx="352" cy="232" r="3" fill="#171614"/>
+
+  <!-- Speaker grille fabric panel -->
+  <rect x="194" y="262" width="212" height="138" rx="14" fill="#2d2723" stroke="#3e3731" stroke-width="1.5"/>
+  <rect x="194" y="262" width="212" height="138" rx="14" fill="url(#grille)" opacity="0.88"/>
+
+  <!-- Acoustic woofer rings subtly visible through grille -->
+  <circle cx="262" cy="331" r="44" fill="none" stroke="#b85234" stroke-width="2.5" opacity="0.72"/>
+  <circle cx="262" cy="331" r="24" fill="#1a1715" stroke="#4d443d" stroke-width="1.5"/>
+  <circle cx="262" cy="331" r="10" fill="#b85234" opacity="0.85"/>
+
+  <circle cx="348" cy="331" r="34" fill="none" stroke="#d9c6a5" stroke-width="2" opacity="0.55"/>
+  <circle cx="348" cy="331" r="16" fill="#1a1715" stroke="#4d443d" stroke-width="1.5"/>
+  <circle cx="348" cy="331" r="6" fill="#d9c6a5" opacity="0.7"/>
+
+  <!-- Small terracotta brand tab -->
+  <rect x="280" y="388" width="40" height="8" rx="2" fill="#b85234"/>
+
+  <!-- Minimal acoustic wave arcs -->
+  <path d="M 442 296 A 48 48 0 0 1 442 366" fill="none" stroke="#b85234" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+  <path d="M 458 282 A 68 68 0 0 1 458 380" fill="none" stroke="#b85234" stroke-width="1.6" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 158 296 A 48 48 0 0 0 158 366" fill="none" stroke="#b85234" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+</svg>
