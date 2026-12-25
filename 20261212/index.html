@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="ประวัติส่วนตัว วรวุฒิ พวงมาลัย นักศึกษาสาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี สนใจด้านการพัฒนาเว็บไซต์ การออกแบบ UI/UX การทดสอบซอฟต์แวร์ และการพัฒนาเกม 2D Pixel-Art">
+    <meta name="author" content="วรวุฒิ พวงมาลัย">
+    <title>Worawut Phuangmalai | ประวัติส่วนตัว</title>
+    <script>
+        (function () {
+            var theme = 'light';
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    theme = saved;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            } catch (e) {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+            var metaThemeColor = document.querySelector('meta[name="theme-color"]');
+            if (metaThemeColor) {
+                metaThemeColor.setAttribute('content', theme === 'dark' ? '#0f172a' : '#ffffff');
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="index.html" class="brand-logo">Worawut</a>
+            <nav class="nav-menu" aria-label="เมนูหลัก">
+                <ul class="nav-list">
+                    <li><a href="#intro" class="nav-link active">ประวัติส่วนตัว</a></li>
+                    <li><a href="contact.html" class="nav-link">ติดต่อ</a></li>
+                </ul>
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-label="สลับเป็นโหมดมืด" title="สลับเป็นโหมดมืด">
+                    <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" id="intro">
+            <div class="container hero-container">
+                <div class="hero-image-wrapper">
+                    <svg viewBox="0 0 240 240" class="profile-image" role="img" aria-label="รูปโปรไฟล์ของวรวุฒิ พวงมาลัย">
+                        <rect width="240" height="240" class="avatar-bg"></rect>
+                        <circle cx="120" cy="92" r="44" class="avatar-fg"></circle>
+                        <path d="M44 218c0-42 34-70 76-70s76 28 76 70" class="avatar-fg"></path>
+                    </svg>
+                </div>
+                <div class="hero-content">
+                    <h1 class="hero-title">วรวุฒิ พวงมาลัย</h1>
+                    <p class="hero-role">นักศึกษาสาขาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</p>
+                    <p class="hero-bio">
+                        สนใจด้านการพัฒนาเว็บไซต์ การออกแบบ UI/UX การทดสอบซอฟต์แวร์ และการพัฒนาเกม 2D Pixel-Art
+                    </p>
+                    <div class="hero-actions">
+                        <a href="contact.html" class="btn btn-primary">ติดต่อฉัน</a>
+                        <a href="#experience" class="btn btn-outline">ดูผลงานของฉัน</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="personal-info">
+            <div class="container">
+                <h2 class="section-title">ข้อมูลส่วนตัว</h2>
+                <p class="section-subtitle">รายละเอียดข้อมูลพื้นฐานสำหรับการรู้จักและติดต่อ</p>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <span class="info-label">สาขา / สถาบัน</span>
+                        <span class="info-value">Computer Science, RMUTT</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">อีเมล</span>
+                        <span class="info-value">
+                            <a href="mailto:reidrizzle86@gmail.com" class="info-link">reidrizzle86@gmail.com</a>
+                        </span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">GitHub</span>
+                        <span class="info-value">
+                            <a href="https://github.com/reidrizzle" target="_blank" rel="noopener noreferrer" class="info-link">github.com/reidrizzle</a>
+                        </span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">ภาษา</span>
+                        <span class="info-value">ภาษาไทย, อังกฤษ (สื่อสารได้เบื้องต้น)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="education">
+            <div class="container">
+                <h2 class="section-title">ประวัติการศึกษา</h2>
+                <p class="section-subtitle">เส้นทางการเรียนรู้และพื้นฐานทางวิชาการ</p>
+
+                <div class="timeline">
+                    <article class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-year">2567 – ปัจจุบัน</span>
+                            <h3 class="timeline-heading">ปริญญาตรี สาขาวิทยาการคอมพิวเตอร์ (Computer Science)</h3>
+                            <p class="timeline-place">มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)</p>
+                            <p class="timeline-place-en">Rajamangala University of Technology Thanyaburi</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card">
+                            <span class="timeline-year">2564 – 2567</span>
+                            <h3 class="timeline-heading">มัธยมศึกษาตอนปลาย แผนการเรียนวิทย์-คณิต</h3>
+                            <p class="timeline-place">โรงเรียนหอวัง ปทุมธานี</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="skills">
+            <div class="container">
+                <h2 class="section-title">ทักษะและความสามารถ</h2>
+                <p class="section-subtitle">เครื่องมือ เทคโนโลยี และทักษะที่ใช้ในการพัฒนาซอฟต์แวร์และออกแบบระบบ</p>
+
+                <div class="skills-layout">
+                    <div class="skills-bars-card">
+                        <h3 class="card-heading">ทักษะด้านเทคนิค (Technical Skills)</h3>
+
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>HTML5 &amp; CSS3 (Responsive UI/UX)</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" data-width="85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>Python &amp; Java</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" data-width="80%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>PHP &amp; SQL (Database Systems)</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" data-width="75%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span>UI/UX Prototyping &amp; Game Dev</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" data-width="75%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skills-tags-card">
+                        <h3 class="card-heading">เครื่องมือและทักษะเสริม</h3>
+                        <div class="tag-list">
+                            <span class="skill-tag">Git &amp; GitHub</span>
+                            <span class="skill-tag">VS Code</span>
+                            <span class="skill-tag">Godot</span>
+                            <span class="skill-tag">Aseprite</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">Render</span>
+                            <span class="skill-tag">การทำงานเป็นทีม</span>
+                            <span class="skill-tag">การแก้ปัญหา</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <div class="container">
+                <h2 class="section-title">ผลงานและโปรเจกต์</h2>
+                <p class="section-subtitle">ตัวอย่างโปรเจกต์ที่ได้ลงมือพัฒนาจริง</p>
+
+                <div class="projects-grid">
+                    <article class="project-card">
+                        <div class="project-tag">เว็บแอปพลิเคชัน</div>
+                        <h3 class="project-title">Mayui Web Application</h3>
+                        <p class="project-desc">
+                            พัฒนาและ Deploy เว็บแอปพลิเคชันด้วยภาษา PHP พร้อมจัดทำคู่มือการใช้งานและสไลด์นำเสนอ
+                            เพื่อให้ผู้ใช้สามารถเข้าใช้งานระบบออนไลน์ได้อย่างสะดวก
+                        </p>
+                        <div class="project-tech">
+                            <span>PHP</span>
+                            <span>HTML/CSS</span>
+                            <span>Render</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-tag">โปรเจกต์ควบคุมระบบด้วยท่าทาง</div>
+                        <h3 class="project-title">Hand Gesture Volume Control</h3>
+                        <p class="project-desc">
+                            พัฒนาระบบควบคุมระดับเสียงของคอมพิวเตอร์แบบเรียลไทม์ด้วยการตรวจจับการเคลื่อนไหวของนิ้วมือผ่านกล้อง
+                            พร้อมจัดแสดงผลงานบนหน้าเว็บพอร์ตโฟลิโอส่วนตัว
+                        </p>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-tag">พัฒนาเกม 2D Pixel-Art</div>
+                        <h3 class="project-title">โพล้เพล้ (Twilight)</h3>
+                        <p class="project-desc">
+                            ออกแบบและพัฒนาเกมแนวเนื้อเรื่องแบบ 2D Pixel-Art โครงสร้างเรื่อง 3 วัน
+                            สร้างฉากที่เชื่อมต่อกัน แอนิเมชันตัวละคร และระบบโต้ตอบภายในเกมด้วยตัวเอง
+                        </p>
+                        <div class="project-tech">
+                            <span>Godot</span>
+                            <span>Aseprite</span>
+                            <span>Game Design</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="hobbies">
+            <div class="container">
+                <h2 class="section-title">งานอดิเรกและความสนใจ</h2>
+                <p class="section-subtitle">กิจกรรมที่ช่วยเติมพลังและแรงบันดาลใจในเวลาว่าง</p>
+
+                <div class="hobbies-grid">
+                    <div class="hobby-card">
+                        <span class="hobby-icon" aria-hidden="true">🎮</span>
+                        <h3>พัฒนาเกมและ Pixel Art</h3>
+                        <p>ออกแบบฉาก แอนิเมชัน และเขียนเรื่องราวสำหรับเกม 2D Pixel-Art ด้วย Godot และ Aseprite ในเวลาว่าง</p>
+                    </div>
+                    <div class="hobby-card">
+                        <span class="hobby-icon" aria-hidden="true">📈</span>
+                        <h3>ศึกษา Trading Bot</h3>
+                        <p>ทดลองพัฒนาและทำ Backtest ระบบเทรดอัตโนมัติ (EA) รวมถึงวิเคราะห์ข้อมูลกราฟด้วย Smart Money Concepts</p>
+                    </div>
+                    <div class="hobby-card">
+                        <span class="hobby-icon" aria-hidden="true">💬</span>
+                        <h3>ออกแบบสติกเกอร์ LINE</h3>
+                        <p>วาดภาพประกอบและสร้างชุดสติกเกอร์สไตล์ Chibi เพื่อฝึกฝนความคิดสร้างสรรค์และการจัดองค์ประกอบภาพ</p>
+                    </div>
+                    <div class="hobby-card">
+                        <span class="hobby-icon" aria-hidden="true">📚</span>
+                        <h3>อ่านมังงะและเว็บตูน</h3>
+                        <p>ใช้เวลาว่างพักผ่อนและเติมแรงบันดาลใจด้านลายเส้นและการเล่าเรื่องจากการอ่านการ์ตูนดิจิทัล</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container cta-box">
+                <h2>สนใจร่วมงานหรือพูดคุยแลกเปลี่ยนไอเดีย?</h2>
+                <p>สามารถส่งข้อความถึงฉันได้โดยตรงผ่านหน้าฟอร์มติดต่อ</p>
+                <a href="contact.html" class="btn btn-light">ติดต่อฉัน</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>&copy; 2569 วรวุฒิ พวงมาลัย. สงวนลิขสิทธิ์.</p>
+            <p class="footer-note">สร้างด้วย HTML5, CSS3 และ Vanilla JavaScript</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
